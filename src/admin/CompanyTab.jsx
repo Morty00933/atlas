@@ -33,7 +33,7 @@ export default function CompanyTab({ companyInfo, setCompanyInfo }) {
         <label>Телефон</label>
         <input value={companyInfo.phone || ''}
           onChange={e => saveDebounced({ ...companyInfo, phone: e.target.value })}
-          placeholder="8 937 151 87 58" />
+          placeholder="Номер с кодом страны" />
       </div>
       <div className="form-group">
         <label>Адрес</label>
@@ -49,19 +49,19 @@ export default function CompanyTab({ companyInfo, setCompanyInfo }) {
         <label>Telegram (ссылка)</label>
         <input value={companyInfo.telegram || ''}
           onChange={e => saveDebounced({ ...companyInfo, telegram: e.target.value })}
-          placeholder="https://t.me/tk_atlas" />
+          placeholder="Ссылка на Telegram" />
       </div>
       <div className="form-group">
         <label>WhatsApp (ссылка)</label>
         <input value={companyInfo.whatsapp || ''}
           onChange={e => saveDebounced({ ...companyInfo, whatsapp: e.target.value })}
-          placeholder="https://chat.whatsapp.com/..." />
+          placeholder="Ссылка на WhatsApp" />
       </div>
       <div className="form-group">
         <label>Max (ссылка)</label>
         <input value={companyInfo.max || ''}
           onChange={e => saveDebounced({ ...companyInfo, max: e.target.value })}
-          placeholder="https://max.ru/join/..." />
+          placeholder="Ссылка на Max" />
       </div>
       <div className="form-group full-width">
         <label>Описание</label>

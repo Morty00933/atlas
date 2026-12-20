@@ -104,7 +104,7 @@ export default function ShowcasesTab({ banners, bannerCategories }) {
     if (!window.confirm(`Удалить витрину "${s.name}"?`)) return;
     try {
       await deleteDoc(doc(db, 'showcases', s.id));
-    } catch (err) {
+    } catch {
       alert('Ошибка удаления');
     }
   };

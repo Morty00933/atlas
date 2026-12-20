@@ -81,11 +81,10 @@ export default function BannersTab({ banners, bannerCategories }) {
       return;
     }
     try {
-      if (editingBanner.id && !editingBanner.isNew) {
-        const { id, isNew, ...data } = editingBanner;
+      const { id, isNew, ...data } = editingBanner;
+      if (id && !isNew) {
         await updateDoc(doc(db, 'banners', id), data);
       } else {
-        const { id, isNew, ...data } = editingBanner;
         await addDoc(collection(db, 'banners'), { ...data, order: banners.length });
       }
       setEditingBanner(null);
@@ -134,20 +133,20 @@ export default function BannersTab({ banners, bannerCategories }) {
       setSelectedBanners([]);
       setBulkCategoryModal(false);
       setBulkCategory('');
-    } catch (err) {
+    } catch {
       alert('Ошибка изменения категорий');
     }
   };
 
   const copyBanner = async (banner) => {
     try {
-      const { id, ...data } = banner;
+      const { id: _id, ...data } = banner;
       await addDoc(collection(db, 'banners'), {
         ...data,
         title: `${data.title || 'Баннер'} (копия)`,
         order: banners.length
       });
-    } catch (err) {
+    } catch {
       alert('Ошибка копирования');
     }
   };

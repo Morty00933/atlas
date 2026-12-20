@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Settings, LogOut, Package, Image } from 'lucide-react';
 import { BANNERS_PER_PAGE } from '../lib/constants';
 import { getImgSrc } from '../lib/storage';
@@ -12,18 +12,17 @@ import CompanyTab from '../admin/CompanyTab';
 import ShowcasesTab from '../admin/ShowcasesTab';
 
 export default function AdminPage({ banners, bannerCategories, companyInfo, setCompanyInfo }) {
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(() => localStorage.getItem('adminAuth') === 'true');
   const [activeTab, setActiveTab] = useState('banners');
   const [selectedBannerCategory, setSelectedBannerCategory] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [lightboxImage, setLightboxImage] = useState(null);
 
-  useEffect(() => {
-    const savedAuth = localStorage.getItem('adminAuth');
-    if (savedAuth === 'true') setIsAdmin(true);
-  }, []);
-
-  useEffect(() => { setCurrentPage(1); }, [selectedBannerCategory]);
+  const selectCategory = (category) => {
+    if (category === selectedBannerCategory) return;
+    setSelectedBannerCategory(category);
+    setCurrentPage(1);
+  };
 
   const handleLogin = () => {
     setIsAdmin(true);
@@ -112,14 +111,14 @@ export default function AdminPage({ banners, bannerCategories, companyInfo, setC
           <div className="banner-category-tabs">
             <div
               className={`banner-category-card ${!selectedBannerCategory ? 'active' : ''}`}
-              onClick={() => setSelectedBannerCategory(null)}>
+              onClick={() => selectCategory(null)}>
               <div className="category-card-icon"><Package size={24} /></div>
               <span>Все</span>
             </div>
             {bannerCategories.map(cat => (
               <div key={cat.id}
                 className={`banner-category-card ${selectedBannerCategory === cat.name ? 'active' : ''} ${cat.active === false ? 'cat-hidden' : ''}`}
-                onClick={() => setSelectedBannerCategory(cat.name)}>
+                onClick={() => selectCategory(cat.name)}>
                 {getImgSrc(cat)
                   ? <img src={getImgSrc(cat)} alt={cat.name} className="category-card-image" loading="lazy" />
                   : <div className="category-card-icon"><Package size={24} /></div>}

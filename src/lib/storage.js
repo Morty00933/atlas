@@ -45,6 +45,6 @@ export const uploadToStorage = async (file, folder = 'banners') => {
   return { url: data.secure_url, path: data.public_id };
 };
 
-export const deleteFromStorage = async (_path) => { /* no-op */ };
+export const deleteFromStorage = async () => { /* no-op */ };
 
 export const getImgSrc = (item) => item?.imageUrl || item?.image || '';

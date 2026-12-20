@@ -33,17 +33,16 @@ export default function CategoriesTab({ banners, bannerCategories }) {
       return;
     }
     try {
-      if (editingCategory.id && !editingCategory.isNew) {
-        const { id, isNew, ...data } = editingCategory;
+      const { id, isNew, ...data } = editingCategory;
+      if (id && !isNew) {
         await updateDoc(doc(db, 'bannerCategories', id), data);
       } else {
-        const { id, isNew, ...data } = editingCategory;
         await addDoc(collection(db, 'bannerCategories'), {
           ...data, order: bannerCategories.length
         });
       }
       setEditingCategory(null);
-    } catch (err) {
+    } catch {
       alert('Ошибка сохранения категории');
     }
   };
@@ -58,7 +57,7 @@ export default function CategoriesTab({ banners, bannerCategories }) {
     try {
       await deleteDoc(doc(db, 'bannerCategories', deleteCatModal.id));
       await deleteFromStorage(deleteCatModal.imagePath);
-    } catch (err) { alert('Ошибка удаления'); }
+    } catch { alert('Ошибка удаления'); }
     setDeleteCatModal(null);
   };
 
@@ -72,7 +71,7 @@ export default function CategoriesTab({ banners, bannerCategories }) {
       await batch.commit();
       await Promise.all(toDelete.map(b => deleteFromStorage(b.imagePath)));
       await deleteFromStorage(deleteCatModal.imagePath);
-    } catch (err) { alert('Ошибка удаления'); }
+    } catch { alert('Ошибка удаления'); }
     setDeleteCatModal(null);
   };
 

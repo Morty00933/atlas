@@ -1,8 +1,10 @@
 import { useState, useEffect } from 'react';
 import { Phone, MessageCircle, Send, ChevronUp } from 'lucide-react';
+import { getCompanyContacts } from '../lib/utils';
 
 export default function ContactButtons({ companyInfo }) {
   const [showScrollTop, setShowScrollTop] = useState(false);
+  const { phoneHref, whatsapp, telegram, max } = getCompanyContacts(companyInfo);
 
   useEffect(() => {
     const onScroll = () => setShowScrollTop(window.scrollY > 300);
@@ -18,19 +20,21 @@ export default function ContactButtons({ companyInfo }) {
           <ChevronUp size={24} />
         </button>
       )}
-      <a href={`tel:${companyInfo.phone?.replace(/\D/g, '')}`} className="contact-btn phone">
-        <Phone size={24} />
-      </a>
-      {companyInfo.whatsapp && (
-        <a href={companyInfo.whatsapp} target="_blank" rel="noopener noreferrer"
+      {phoneHref && (
+        <a href={phoneHref} className="contact-btn phone">
+          <Phone size={24} />
+        </a>
+      )}
+      {whatsapp && (
+        <a href={whatsapp} target="_blank" rel="noopener noreferrer"
           className="contact-btn whatsapp"><MessageCircle size={24} /></a>
       )}
-      {companyInfo.telegram && (
-        <a href={companyInfo.telegram} target="_blank" rel="noopener noreferrer"
+      {telegram && (
+        <a href={telegram} target="_blank" rel="noopener noreferrer"
           className="contact-btn telegram"><Send size={24} /></a>
       )}
-      {companyInfo.max && (
-        <a href={companyInfo.max} target="_blank" rel="noopener noreferrer"
+      {max && (
+        <a href={max} target="_blank" rel="noopener noreferrer"
           className="contact-btn max"><MessageCircle size={24} /></a>
       )}
     </div>

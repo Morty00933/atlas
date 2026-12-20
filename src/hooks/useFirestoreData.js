@@ -11,14 +11,9 @@ export function useFirestoreData() {
     ...defaultCompanyInfo,
     ...(loadCache('company') || {})
   }));
-  const [loading, setLoading] = useState(true);
-
-  // Если есть кэш — сразу скрываем спиннер
-  useEffect(() => {
-    const hasCachedData =
-      loadCache('banners') !== null || loadCache('categories') !== null;
-    if (hasCachedData) setLoading(false);
-  }, []);
+  const [loading, setLoading] = useState(() =>
+    loadCache('banners') === null && loadCache('categories') === null
+  );
 
   // Firebase подписки
   useEffect(() => {

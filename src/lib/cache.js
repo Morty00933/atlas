@@ -4,7 +4,7 @@ export const saveCache = (key, data) => {
   try {
     localStorage.setItem(key, JSON.stringify(data));
     localStorage.setItem('cacheTime', Date.now().toString());
-  } catch (e) { /* переполнен */ }
+  } catch { /* переполнен */ }
 };
 
 export const loadCache = (key) => {
@@ -13,5 +13,5 @@ export const loadCache = (key) => {
     if (t && Date.now() - parseInt(t) > CACHE_TTL) return null;
     const raw = localStorage.getItem(key);
     return raw ? JSON.parse(raw) : null;
-  } catch (e) { return null; }
+  } catch { return null; }
 };

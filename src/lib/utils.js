@@ -24,3 +24,18 @@ export function isExpired(expiresAt) {
   const d = expiresAt instanceof Date ? expiresAt : expiresAt.toDate?.() || new Date(expiresAt);
   return d < new Date();
 }
+
+export function getCompanyContacts(info) {
+  const text = value => typeof value === 'string' ? value.trim() : '';
+  const phone = text(info.phone);
+  const digits = phone.replace(/\D/g, '');
+  return {
+    address: text(info.address),
+    workHours: text(info.workHours),
+    phone,
+    phoneHref: digits ? `tel:${digits}` : '',
+    telegram: text(info.telegram),
+    whatsapp: text(info.whatsapp),
+    max: text(info.max),
+  };
+}
