@@ -1,16 +1,27 @@
-# React + Vite
+# Atlas
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Каталог рекламных материалов на React. На главной посетитель выбирает категорию, открывает карточки и просматривает изображения крупным планом. Для конкретного клиента можно собрать отдельную витрину, выбрать несколько категорий и отдельных карточек, задать срок действия ссылки.
 
-Currently, two official plugins are available:
+## Маршруты
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Адрес | Что проверить |
+|---|---|
+| `/` | Выбор категории, переход по страницам и просмотр изображения. В списке видны только активные карточки. |
+| `/v/:slug` | Подборка по ссылке. Для неизвестного адреса и закончившегося срока действия предусмотрены разные экраны. |
+| `/admin` | Редактирование карточек, категорий, контактной информации и подборок. |
 
-## React Compiler
+[Маршрутизация](src/App.jsx) использует React Router. [Подписки Firestore](src/hooks/useFirestoreData.js) обновляют каталог и сохраняют данные в локальном кеше. [Загрузка изображений](src/lib/storage.js) сжимает файлы в WebP и отправляет их в Cloudinary.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Локальный запуск
 
-## Expanding the ESLint configuration
+Для версии Vite из lock-файла нужен Node.js 20.19+ в ветке 20 или 22.12 и выше. В корне проекта выполните `npm ci`. Скопируйте [.env.example](.env.example) в `.env.local` и заполните параметры своего тестового проекта.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `VITE_FIREBASE_*` — клиентские настройки Firebase. Коллекции Firestore — `banners`, `bannerCategories`, `companyInfo` и `showcases`. Готовой базы в репозитории нет.
+- `VITE_CLOUDINARY_CLOUD_NAME` и `VITE_CLOUDINARY_UPLOAD_PRESET` используются для загрузки изображений. Удаление карточки не удаляет исходное изображение из Cloudinary.
+- `VITE_ADMIN_PASSWORD` управляет входом в интерфейсе. В браузере доступны все переменные `VITE_*`. Для пробы задайте только учебное значение. В проекте нет серверной проверки прав администратора.
+
+Запустите `npm run dev` и откройте адрес из терминала. Для проверки чтения в своём тестовом Firestore добавьте в `bannerCategories` запись с полями `name: "Пример"`, `active: true`, а в `banners` запись с `category: "Пример"`, `active: true` и `imageUrl` с адресом тестового изображения. При выборе категории должна появиться карточка.
+
+## Проверки и публикация
+
+Сборка — `npm run build`, проверка собранного сайта — `npm run preview`, статический анализ — `npm run lint`. Отдельного набора автоматических тестов в проекте нет. Ограничения перед публикацией описаны в [DEPLOY.md](DEPLOY.md).
